@@ -169,7 +169,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    @Transactional(readOnly = true)
+    @Transactional
     public OrderDetailResponse getOrderDetail(Long userId, Long orderId) {
         // 1. fetch order, 404 if not found
         Order order = orderRepository.findById(orderId)
@@ -184,7 +184,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    @Transactional(readOnly = true)
+    @Transactional
     public OrderDetailResponse getOrderDetailByToken(UserPrincipal principal, String token) {
         if (token == null || token.isBlank()) {
             throw new IllegalArgumentException("QR token is required.");
